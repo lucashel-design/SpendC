@@ -9,16 +9,16 @@ type DemoTemplate = {
 };
 
 const demoTemplates: DemoTemplate[] = [
-  { day: 1, amount: 1850, description: "Nómina Empresa Demo", category: "Salário", group: "receita" },
-  { day: 2, amount: -750, description: "Alquiler piso", category: "Aluguel e moradia", group: "despesa_fixa" },
+  { day: 1, amount: 1850, description: "Nómina Empresa Demo", category: "Salários", group: "receita" },
+  { day: 2, amount: -750, description: "Alquiler piso", category: "Contas da casa", group: "despesa_fixa" },
   { day: 5, amount: -45, description: "Electricidad", category: "Contas da casa", group: "despesa_fixa" },
-  { day: 8, amount: -12.99, description: "Netflix", category: "Assinaturas", group: "despesa_fixa" },
+  { day: 8, amount: -12.99, description: "Netflix", category: "Assinaturas e tech", group: "despesa_fixa" },
   { day: 3, amount: -62, description: "Mercadona", category: "Supermercado", group: "despesa_variavel" },
   { day: 12, amount: -48, description: "Carrefour", category: "Supermercado", group: "despesa_variavel" },
-  { day: 9, amount: -28, description: "Glovo", category: "Restaurantes e delivery", group: "despesa_variavel" },
-  { day: 15, amount: -40, description: "VivaGym", category: "Esportes", group: "despesa_variavel" },
+  { day: 9, amount: -28, description: "Glovo", category: "Restaurantes e cafés", group: "despesa_variavel" },
+  { day: 15, amount: -40, description: "VivaGym", category: "Lazer e atividades", group: "despesa_variavel" },
   { day: 18, amount: -20, description: "Metro", category: "Transporte", group: "despesa_variavel" },
-  { day: 22, amount: -300, description: "Hucha", category: "Transferências internas", group: "movimento" },
+  { day: 22, amount: -300, description: "Hucha", category: "Interno (não conta)", group: "movimento" },
 ];
 
 // 5 -> "05", 12 -> "12"
