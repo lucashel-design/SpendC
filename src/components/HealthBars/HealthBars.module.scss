@@ -4,11 +4,16 @@
 .transactionBackButton,
 .categoryBackButton {
   @include surface;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .transactionBackButton:hover,
 .categoryBackButton:hover {
-  cursor: pointer;
-  background-color: $color-green;
-  scale: 1.2;
+  border-color: $color-green;
+  box-shadow: 0 6px 16px rgba($color-dark, 0.15);
+  transform: translateY(-2px);
 }
