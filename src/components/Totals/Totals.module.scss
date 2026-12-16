@@ -12,7 +12,7 @@
 .totalExpense,
 .totalNet {
   @include surface;
-  min-width: 320px;
+  flex: 1 1 250px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-content: center;
@@ -22,14 +22,21 @@
 .totalIncomeAmount,
 .totalExpenseAmount,
 .totalNetAmount {
-  font-size: xx-large;
+  font-size: x-large;
+}
+
+@media (min-width: 768px) {
+  .totalIncomeAmount,
+  .totalExpenseAmount,
+  .totalNetAmount {
+    font-size: xx-large;
+  }
 }
 
 svg {
   height: 40px;
   width: 40px;
   min-width: 40px;
-  
 }
 
 .positive {
