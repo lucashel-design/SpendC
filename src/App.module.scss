@@ -1,0 +1,10 @@
+@use "styles/variables" as *;
+
+.error {
+  font-size: xx-large;
+  color: $font-cl-danger;
+}
+
+.app {
+  padding: $spacing-md;
+}

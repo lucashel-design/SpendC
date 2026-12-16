@@ -1,0 +1,22 @@
+// Spacing
+$spacing-sl: 6px;
+$spacing-md: 16px;
+$spacing-lg: 32px;
+
+// Colors
+$color-green: #2e9e5b;
+$color-light: #f7f2f2;
+$color-dark: #2a2727;
+
+// Fonts
+$font-main: "Manrope Variable", system-ui, sans-serif;
+$font-cl-title: $color-green;
+$font-cl-txt: $color-dark;
+$font-cl-danger: #d52424;
+$font-cl-light: rgba(0, 0, 0, 0.40);
+$shadow-text: 2px 4px rgba(0, 0, 0, 0.08);
+
+// Surfaces
+$bg-light: $color-light;
+$border-cl: #5f5c5c;
+$shadow-surface: 2px 8px rgba(0, 0, 0, 0.08);

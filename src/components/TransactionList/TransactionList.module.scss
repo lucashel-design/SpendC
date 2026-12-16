@@ -1,0 +1,16 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.transactionList {
+  @include surface;
+}
+
+.list {
+  padding: 0;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+}
+

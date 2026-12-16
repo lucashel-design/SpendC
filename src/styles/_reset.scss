@@ -1,0 +1,58 @@
+// 1. A medida das caixas: width inclui padding e border
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// 2. Tirar as margens que o browser põe sozinho
+body,
+h1, h2, h3, h4, h5, h6,
+p,
+figure,
+blockquote,
+ul,
+ol {
+  margin: 0;
+}
+
+// 3. O body
+body {
+  min-height: 100dvh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+// 4. Imagens e SVGs não saem da caixa
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// 5. Formulários herdam a letra da página
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+// 6. Listas sem pontos (só as que têm role="list")
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+// 7. Textos longos não rebentam o layout
+p,
+h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+// Títulos com linhas mais juntas
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+}

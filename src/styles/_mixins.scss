@@ -1,0 +1,10 @@
+@use "variables" as *;
+
+@mixin surface {
+  margin-bottom: $spacing-md;
+  padding: $spacing-sl;
+  background-color: $bg-light;
+  border: 1px solid $border-cl;
+  border-radius: 8px;
+  box-shadow: $shadow-surface;
+}

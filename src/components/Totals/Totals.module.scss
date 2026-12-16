@@ -1,0 +1,41 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.totalIncome,
+.totalExpense,
+.totalNet {
+  @include surface;
+  min-width: 320px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  place-items: center;
+}
+
+.totalIncomeAmount,
+.totalExpenseAmount,
+.totalNetAmount {
+  font-size: xx-large;
+}
+
+svg {
+  height: 40px;
+  width: 40px;
+  min-width: 40px;
+  
+}
+
+.positive {
+  color: $color-green;
+}
+
+.negative {
+  color: $font-cl-danger;
+}

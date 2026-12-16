@@ -1,0 +1,8 @@
+@use "reset";
+@use "variables" as *;
+
+body {
+  font-family: $font-main;
+  font-variant-numeric: tabular-nums;
+  background-color: #c2bcbc;
+}

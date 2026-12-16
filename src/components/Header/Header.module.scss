@@ -1,0 +1,20 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.header {
+  @include surface;
+  min-width: 320px;
+}
+
+.title { 
+  color: $font-cl-title;
+  text-shadow: $shadow-text;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.lastUpdate { 
+  font-style: italic;
+  color: $font-cl-light;
+}

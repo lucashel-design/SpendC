@@ -1,0 +1,14 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.transactionBackButton,
+.categoryBackButton {
+  @include surface;
+}
+
+.transactionBackButton:hover,
+.categoryBackButton:hover {
+  cursor: pointer;
+  background-color: $color-green;
+  scale: 1.2;
+}
