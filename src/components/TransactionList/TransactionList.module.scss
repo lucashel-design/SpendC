@@ -12,5 +12,9 @@
 .transaction {
   display: flex;
   justify-content: space-between;
+  gap: $spacing-md;
 }
 
+.transactionDescription {
+  flex: 1;
+}
