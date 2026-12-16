@@ -13,16 +13,16 @@
 .totalNet {
   @include surface;
   flex: 1 1 250px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-content: center;
-  place-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .totalIncomeAmount,
 .totalExpenseAmount,
 .totalNetAmount {
   font-size: x-large;
+  white-space: nowrap;
 }
 
 @media (min-width: 768px) {
