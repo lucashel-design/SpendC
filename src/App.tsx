@@ -4,6 +4,7 @@ import { HealthBars } from "./components/HealthBars";
 import { Totals } from "./components/Totals";
 import { getTotalsByMonth } from "./utils/getTotalsByMonth";
 import type { Transaction } from "./types/transaction";
+import type { Goals } from "./types/goals";
 import styles from "./App.module.scss";
 import { Loader } from "./components/Loader";
 
@@ -19,6 +20,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const totals = getTotalsByMonth(transactions, monthKey);
   const [lastSync, setLastSync] = useState<string | null>(null);
+  const [goals, setGoals] = useState<Goals>({});
 
   useEffect(() => {
     async function loadTransactions() {
@@ -51,6 +53,16 @@ function App() {
           console.error("Falha ao buscar dados:", error);
         }
 
+        try {
+          const resGoals = await fetch("/api/goals");
+          if (resGoals.ok) {
+            const goalsList = await resGoals.json();
+            setGoals(goalsList);
+          }
+        } catch (error) {
+          console.error("Falha ao buscar metas:", error);
+        }
+
         setTransactions(transactionsList);
       } catch {
         setError("Erro. Tente novamente.");
@@ -80,7 +92,11 @@ function App() {
       <main>
         <Totals totals={totals} />
 
-        <HealthBars transactions={transactions} month={monthKey} />
+        <HealthBars
+          transactions={transactions}
+          month={monthKey}
+          goals={goals}
+        />
       </main>
     </div>
   );

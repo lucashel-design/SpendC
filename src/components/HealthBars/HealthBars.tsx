@@ -6,13 +6,15 @@ import {
   getSpentInMonth,
 } from "../../utils/expenses";
 import { HealthBar } from "../HealthBar";
-import styles from "./HealthBars.module.scss";
 import { getCategoryTransactions } from "../../utils/getCategoryTransactions";
 import { TransactionList } from "../TransactionList";
+import type { Goals } from "../../types/goals";
+import styles from "./HealthBars.module.scss";
 
 interface HealthBarsProps {
   transactions: Transaction[];
   month: string;
+  goals: Goals;
 }
 
 const bars: { label: string; group: TransactionGroup }[] = [
@@ -20,7 +22,7 @@ const bars: { label: string; group: TransactionGroup }[] = [
   { label: "Despesas variáveis", group: "despesa_variavel" },
 ];
 
-export function HealthBars({ transactions, month }: HealthBarsProps) {
+export function HealthBars({ transactions, month, goals }: HealthBarsProps) {
   const [openGroup, setOpenGroup] = useState<TransactionGroup | null>(null);
   const [openCategory, setOpenCategory] = useState<string | null>(null);
 
@@ -63,6 +65,7 @@ export function HealthBars({ transactions, month }: HealthBarsProps) {
             onSelect={() => setOpenCategory(category)}
             key={category}
             label={category}
+            goal={goals[category] ?? 0}
             spent={getSpentInMonth(transactions, month, openGroup, category)}
             average={getMonthlyAverage(
               transactions,
