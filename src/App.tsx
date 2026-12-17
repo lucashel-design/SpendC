@@ -14,13 +14,21 @@ function App() {
     year: "numeric",
   });
 
-  const monthKey = new Date().toISOString().slice(0, 7);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const totals = getTotalsByMonth(transactions, monthKey);
   const [lastSync, setLastSync] = useState<string | null>(null);
   const [goals, setGoals] = useState<Goals>({});
+  const now = new Date();
+  let monthNumber = String(now.getMonth() + 1);
+  
+  if (monthNumber.length === 1) {
+    monthNumber = "0" + monthNumber;
+  }
+
+  const monthKey = now.getFullYear() + "-" + monthNumber;
+  const totals = getTotalsByMonth(transactions, monthKey);
+
 
   useEffect(() => {
     async function loadTransactions() {
