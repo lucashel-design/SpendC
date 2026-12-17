@@ -11,6 +11,10 @@ export async function GET() {
     return Response.json(demoGoals);
   }
 
+  if (!process.env.GITHUB_TOKEN) {
+    return Response.json({});
+  }
+
   const response = await fetch(
     "https://api.github.com/repos/lucashel-design/caixabank-sync/contents/data/goals.json",
     {
@@ -22,7 +26,7 @@ export async function GET() {
   );
 
   // Without goals the app still works: it just shows no blue line
-  if (!response.ok) {
+  if (!response.ok) { 
     return Response.json({});
   }
 

@@ -9,16 +9,76 @@ type DemoTemplate = {
 };
 
 const demoTemplates: DemoTemplate[] = [
-  { day: 1, amount: 1850, description: "Nómina Empresa Demo", category: "Salários", group: "receita" },
-  { day: 2, amount: -750, description: "Alquiler piso", category: "Contas da casa", group: "despesa_fixa" },
-  { day: 5, amount: -45, description: "Electricidad", category: "Contas da casa", group: "despesa_fixa" },
-  { day: 8, amount: -12.99, description: "Netflix", category: "Assinaturas e tech", group: "despesa_fixa" },
-  { day: 3, amount: -62, description: "Mercadona", category: "Supermercado", group: "despesa_variavel" },
-  { day: 12, amount: -48, description: "Carrefour", category: "Supermercado", group: "despesa_variavel" },
-  { day: 9, amount: -28, description: "Glovo", category: "Restaurantes e cafés", group: "despesa_variavel" },
-  { day: 15, amount: -40, description: "VivaGym", category: "Lazer e atividades", group: "despesa_variavel" },
-  { day: 18, amount: -20, description: "Metro", category: "Transporte", group: "despesa_variavel" },
-  { day: 22, amount: -300, description: "Hucha", category: "Interno (não conta)", group: "movimento" },
+  {
+    day: 1,
+    amount: 1850,
+    description: "Nómina Empresa Demo",
+    category: "Salários",
+    group: "receita",
+  },
+  {
+    day: 2,
+    amount: -750,
+    description: "Alquiler piso",
+    category: "Contas da casa",
+    group: "despesa_fixa",
+  },
+  {
+    day: 5,
+    amount: -45,
+    description: "Electricidad",
+    category: "Contas da casa",
+    group: "despesa_fixa",
+  },
+  {
+    day: 8,
+    amount: -12.99,
+    description: "Netflix",
+    category: "Assinaturas e tech",
+    group: "despesa_fixa",
+  },
+  {
+    day: 3,
+    amount: -62,
+    description: "Mercadona",
+    category: "Supermercado",
+    group: "despesa_variavel",
+  },
+  {
+    day: 12,
+    amount: -48,
+    description: "Carrefour",
+    category: "Supermercado",
+    group: "despesa_variavel",
+  },
+  {
+    day: 9,
+    amount: -28,
+    description: "Glovo",
+    category: "Restaurantes e cafés",
+    group: "despesa_variavel",
+  },
+  {
+    day: 15,
+    amount: -40,
+    description: "VivaGym",
+    category: "Lazer e atividades",
+    group: "despesa_variavel",
+  },
+  {
+    day: 18,
+    amount: -20,
+    description: "Metro",
+    category: "Transporte",
+    group: "despesa_variavel",
+  },
+  {
+    day: 22,
+    amount: -300,
+    description: "Hucha",
+    category: "Interno (não conta)",
+    group: "movimento",
+  },
 ];
 
 // 5 -> "05", 12 -> "12"
@@ -32,7 +92,11 @@ function twoDigits(number: number) {
 function createDemoTransactions() {
   const today = new Date();
   const todayText =
-    today.getFullYear() + "-" + twoDigits(today.getMonth() + 1) + "-" + twoDigits(today.getDate());
+    today.getFullYear() +
+    "-" +
+    twoDigits(today.getMonth() + 1) +
+    "-" +
+    twoDigits(today.getDate());
 
   let year = today.getFullYear();
   let month = today.getMonth() + 1; // getMonth() starts at 0, so January = 1
@@ -42,7 +106,8 @@ function createDemoTransactions() {
   for (let monthsAgo = 0; monthsAgo <= 12; monthsAgo++) {
     for (let i = 0; i < demoTemplates.length; i++) {
       const template = demoTemplates[i];
-      const dateText = year + "-" + twoDigits(month) + "-" + twoDigits(template.day);
+      const dateText =
+        year + "-" + twoDigits(month) + "-" + twoDigits(template.day);
 
       // older months spend a bit more, so the bars are not always equal to the average
       let amount = template.amount;
@@ -80,6 +145,10 @@ export async function GET() {
     return Response.json(createDemoTransactions());
   }
 
+  if (!process.env.GITHUB_TOKEN) {
+    return Response.json({ error: "GITHUB_TOKEN em falta" }, { status: 500 });
+  }
+
   const response = await fetch(
     "https://api.github.com/repos/lucashel-design/caixabank-sync/contents/data/transactions.json",
     {
@@ -89,6 +158,16 @@ export async function GET() {
       },
     },
   );
+
+  if (!response.ok) {
+    return Response.json({ error: "GitHub respondeu " + response.status }, { status: 502 });
+  }
+
   const transactions = await response.json();
+
+  if (!Array.isArray(transactions)) {
+    return Response.json({ error: "Formato inválido" }, { status: 502 });
+  }
+  
   return Response.json(transactions);
 }
