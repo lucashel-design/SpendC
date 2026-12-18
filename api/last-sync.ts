@@ -12,9 +12,13 @@ export async function GET() {
     },
   );
 
+  if (!response.ok) {
+    return Response.json({ lastSync: null });
+  }
+
   const data = await response.json();
 
-  if (data.workflow_runs.length > 0) {
+  if (Array.isArray(data.workflow_runs) && data.workflow_runs.length > 0) {
     return Response.json({ lastSync: data.workflow_runs[0].updated_at });
   }
 

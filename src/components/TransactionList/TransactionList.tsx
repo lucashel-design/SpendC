@@ -8,7 +8,12 @@ interface TransactionListProps {
 }
 
 function normalizeDate(date: string): string {
-  return new Date(date).toLocaleDateString("pt-BR", {
+  const year = Number(date.slice(0, 4));
+  const month = Number(date.slice(5, 7));
+  const day = Number(date.slice(8, 10));
+
+  // new Date(year, month, day) uses local time, not UTC
+  return new Date(year, month - 1, day).toLocaleDateString("pt-BR", {
     day: "numeric",
     month: "short",
   });
