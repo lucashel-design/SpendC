@@ -1,17 +1,18 @@
 # SpendC
 
-A personal finance dashboard that shows my real CaixaBank transactions: how much I earned and spent this month, and whether each spending group and category is above or below its yearly average.
+A personal finance dashboard that shows my real CaixaBank transactions: how much I earned and spent this month, and whether each spending group and category is above or below its average of the last 3 months and its monthly goal.
 
 **[Live demo](https://spendc-demo.vercel.app)**: runs with fake data generated from today's date.
 
-> My real deployment is private because it shows my bank data. The demo sets `DEMO_MODE=true`, which returns generated transactions and has no GitHub token configured.
+> My real deployment is private because it shows my bank data. It uses Vercel Deployment Protection on all deployments, which also covers the `/api` routes, so it must never be switched to Standard protection. The demo sets `DEMO_MODE=true`, which returns generated transactions and has no GitHub token configured.
 
 ![SpendC screenshot](docs/screenshot.png)
 
 ## Features
 
-- **Monthly summary**: income, expenses and balance for the current month, ignoring internal transfers (savings pots, ATM, investments).
-- **Health bars**: fixed and variable expenses compared with the average of the last 12 months. The bar fills up green and turns red when the month passes the average.
+- **Monthly summary**: income, expenses and balance for the current month, ignoring internal transfers (savings pots, investments).
+- **Health bars**: fixed and variable expenses compared with the average of the previous 3 months. The bar fills up green and turns red when the month passes the average.
+- **Spending goals**: a blue line on each category bar marks the monthly goal from my family budget spreadsheet. The goals live in the private data repository, next to the transactions.
 - **Drill-down navigation**: group → categories → transactions of that category this month, newest first.
 - **Last sync date**: shows when the bank data was last updated.
 - **Loading and error states**.
