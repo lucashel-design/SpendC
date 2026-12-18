@@ -1,5 +1,25 @@
 import type { Transaction, TransactionGroup } from "../types/transaction";
 
+const AVERAGE_MONTHS = 3;
+
+// first month of the period: ("2026-12", 3) -> "2026-09"
+function getStartMonth(currentMonth: string, monthsBack: number): string {
+  let year = Number(currentMonth.slice(0, 4));
+  let month = Number(currentMonth.slice(5, 7)) - monthsBack;
+
+  if (month <= 0) {
+    month = month + 12;
+    year = year - 1;
+  }
+
+  let monthText = String(month);
+  if (monthText.length === 1) {
+    monthText = "0" + monthText;
+  }
+
+  return year + "-" + monthText;
+}
+
 // amount spent in a month per group type or per category type.
 export function getSpentInMonth(
   list: Transaction[],
@@ -33,17 +53,14 @@ export function getSpentInMonth(
   return 0 - total;
 }
 
-// 12 month average spent per month (excluding current month)
+// 3 month average spent per month (excluding current month)
 export function getMonthlyAverage(
   list: Transaction[],
   currentMonth: string,
   group: TransactionGroup,
   category?: string,
 ): number {
-  // find where begins the 12 month period
-  const year = Number(currentMonth.slice(0, 4));
-  const monthNumber = currentMonth.slice(5, 7);
-  const startMonth = year - 1 + "-" + monthNumber;
+  const startMonth = getStartMonth(currentMonth, AVERAGE_MONTHS);
 
   // build the list of months in the period, without repetition
   const months: string[] = [];
@@ -79,10 +96,7 @@ export function getCategories(
   group: TransactionGroup,
 ): string[] {
   const categories: string[] = [];
-  // find where begins the 12 month period
-  const year = Number(currentMonth.slice(0, 4));
-  const monthNumber = currentMonth.slice(5, 7);
-  const startMonth = year - 1 + "-" + monthNumber;
+  const startMonth = getStartMonth(currentMonth, AVERAGE_MONTHS);
 
   for (const transaction of list) {
     const isNew = !categories.includes(transaction.category);
