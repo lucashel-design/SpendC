@@ -34,6 +34,16 @@ describe("getMonthlyAverage", () => {
     const result = getMonthlyAverage(transactions, "2026-12", "despesa_variavel");
     expect(result).toBe(40);
   });
+
+  it("ignora os meses com mais de 3 meses", () => {
+    // agosto fica fora do período (setembro a novembro): só conta novembro → média 60
+    const list: Transaction[] = [
+      { id: "a", date: "2026-08-15", amount: -300, currency: "EUR", description: "Antigo", category: "Supermercado", group: "despesa_variavel" },
+      { id: "b", date: "2026-11-15", amount: -60, currency: "EUR", description: "Recente", category: "Supermercado", group: "despesa_variavel" },
+    ];
+    const result = getMonthlyAverage(list, "2026-12", "despesa_variavel");
+    expect(result).toBe(60);
+  });
 });
 
 describe("getCategories", () => {
